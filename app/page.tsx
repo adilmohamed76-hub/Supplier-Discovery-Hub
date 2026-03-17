@@ -4,7 +4,7 @@ import React, { useState, useEffect } from 'react';
 import { PotentialSupplierForm } from '../components/PotentialSupplierForm';
 import { Footer } from '../components/Footer';
 import type { PotentialSupplierData, ConfirmationState } from '../types';
-import { Globe, LogIn, LogOut } from 'lucide-react';
+import { Globe, LogIn, LogOut, Mail } from 'lucide-react';
 import { supabase } from '../lib/supabase';
 import { Session } from '@supabase/supabase-js';
 
@@ -13,6 +13,8 @@ export default function Home() {
   const [potentialSuppliers, setPotentialSuppliers] = useState<PotentialSupplierData[]>([]);
   const [session, setSession] = useState<Session | null>(null);
   const [isLoading, setIsLoading] = useState(!!supabase);
+  const [email, setEmail] = useState('');
+  const [isMagicLinkSent, setIsMagicLinkSent] = useState(false);
   const [confirmation, setConfirmation] = useState<ConfirmationState>({
     isOpen: false,
     message: '',
@@ -88,6 +90,10 @@ export default function Home() {
     confirm: "Confirm",
     promoted: "has been promoted to Final Approval",
     loginGoogle: "Login with Google",
+    loginEmail: "Login with Email",
+    enterEmail: "Enter your email address",
+    sendMagicLink: "Send Magic Link",
+    magicLinkSent: "Check your email for the login link!",
     logout: "Logout",
     setupSupabase: "Supabase Setup Required",
     setupDesc: "Please add NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY to your environment variables to enable database and authentication.",
@@ -98,6 +104,10 @@ export default function Home() {
     confirm: "تأكيد",
     promoted: "تمت ترقية المورد إلى معتمد نهائياً",
     loginGoogle: "تسجيل الدخول عبر Google",
+    loginEmail: "تسجيل الدخول بالبريد الإلكتروني",
+    enterEmail: "أدخل بريدك الإلكتروني",
+    sendMagicLink: "إرسال رابط الدخول",
+    magicLinkSent: "تحقق من بريدك الإلكتروني للحصول على رابط الدخول!",
     logout: "تسجيل الخروج",
     setupSupabase: "مطلوب إعداد Supabase",
     setupDesc: "يرجى إضافة NEXT_PUBLIC_SUPABASE_URL و NEXT_PUBLIC_SUPABASE_ANON_KEY إلى متغيرات البيئة الخاصة بك لتفعيل قاعدة البيانات والمصادقة.",
@@ -112,6 +122,24 @@ export default function Home() {
         redirectTo: window.location.origin
       }
     });
+  };
+
+  const handleEmailLogin = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!supabase || !email) return;
+    setIsLoading(true);
+    const { error } = await supabase.auth.signInWithOtp({
+      email,
+      options: {
+        emailRedirectTo: window.location.origin,
+      },
+    });
+    if (error) {
+      alert(error.message);
+    } else {
+      setIsMagicLinkSent(true);
+    }
+    setIsLoading(false);
   };
 
   const handleLogout = async () => {
@@ -229,13 +257,47 @@ export default function Home() {
             <p className="text-slate-600 dark:text-slate-400 mb-8">
               {lang === 'en' ? 'Please login to manage your suppliers and access AI discovery tools.' : 'يرجى تسجيل الدخول لإدارة الموردين والوصول إلى أدوات الاكتشاف بالذكاء الاصطناعي.'}
             </p>
-            <button 
-              onClick={handleLogin}
-              className="inline-flex items-center gap-2 px-6 py-3 bg-blue-600 text-white rounded-lg shadow-sm hover:bg-blue-700 transition-colors text-lg"
-            >
-              <LogIn size={20} />
-              {t.loginGoogle}
-            </button>
+            
+            <div className="max-w-md mx-auto space-y-6">
+              <button 
+                onClick={handleLogin}
+                className="w-full flex justify-center items-center gap-2 px-6 py-3 bg-blue-600 text-white rounded-lg shadow-sm hover:bg-blue-700 transition-colors text-lg"
+              >
+                <LogIn size={20} />
+                {t.loginGoogle}
+              </button>
+
+              <div className="relative flex py-2 items-center">
+                <div className="flex-grow border-t border-slate-300 dark:border-slate-600"></div>
+                <span className="flex-shrink-0 mx-4 text-slate-400 text-sm">{lang === 'en' ? 'OR' : 'أو'}</span>
+                <div className="flex-grow border-t border-slate-300 dark:border-slate-600"></div>
+              </div>
+
+              {isMagicLinkSent ? (
+                <div className="p-4 bg-green-50 dark:bg-green-900/20 text-green-700 dark:text-green-400 rounded-lg border border-green-200 dark:border-green-800">
+                  {t.magicLinkSent}
+                </div>
+              ) : (
+                <form onSubmit={handleEmailLogin} className="space-y-3">
+                  <input
+                    type="email"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    placeholder={t.enterEmail}
+                    required
+                    className="w-full px-4 py-3 border border-slate-300 dark:border-slate-600 rounded-lg bg-white dark:bg-slate-700 text-slate-900 dark:text-white focus:ring-2 focus:ring-blue-500 outline-none"
+                  />
+                  <button 
+                    type="submit"
+                    disabled={isLoading || !email}
+                    className="w-full flex justify-center items-center gap-2 px-6 py-3 bg-slate-800 dark:bg-slate-700 text-white rounded-lg shadow-sm hover:bg-slate-900 dark:hover:bg-slate-600 transition-colors text-lg disabled:opacity-50"
+                  >
+                    <Mail size={20} />
+                    {t.sendMagicLink}
+                  </button>
+                </form>
+              )}
+            </div>
           </div>
         ) : (
           <PotentialSupplierForm
