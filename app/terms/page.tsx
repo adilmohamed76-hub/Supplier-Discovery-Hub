@@ -31,13 +31,13 @@ export default function TermsPage() {
             <li>Modify or copy the materials;</li>
             <li>Use the materials for any illegal purpose;</li>
             <li>Attempt to decompile or reverse engineer any software contained on the website;</li>
-            <li>Transfer the materials to another person or "mirror" the materials on any other server.</li>
+            <li>Transfer the materials to another person or &quot;mirror&quot; the materials on any other server.</li>
           </ul>
         </section>
 
         <section>
           <h2 className="text-xl font-bold mb-3 text-slate-800 dark:text-slate-100">3. Disclaimer</h2>
-          <p>The materials on Procurement Vendor Finder's website are provided on an 'as is' basis. We make no warranties, expressed or implied, and hereby disclaim and negate all other warranties including, without limitation, implied warranties or conditions of merchantability, fitness for a particular purpose, or non-infringement of intellectual property or other violation of rights.</p>
+          <p>The materials on Procurement Vendor Finder&apos;s website are provided on an &apos;as is&apos; basis. We make no warranties, expressed or implied, and hereby disclaim and negate all other warranties including, without limitation, implied warranties or conditions of merchantability, fitness for a particular purpose, or non-infringement of intellectual property or other violation of rights.</p>
           <p className="mt-2">Furthermore, we do not warrant or make any representations concerning the accuracy, likely results, or reliability of the use of the materials on its website or otherwise relating to such materials or on any sites linked to this site. We are not responsible for any business transactions or agreements made between you and the suppliers found through this tool.</p>
         </section>
 
@@ -66,13 +66,13 @@ export default function TermsPage() {
             <li>تعديل أو نسخ المواد؛</li>
             <li>استخدام المواد لأي غرض غير قانوني؛</li>
             <li>محاولة فك تجميع أو هندسة عكسية لأي برنامج موجود على الموقع؛</li>
-            <li>نقل المواد إلى شخص آخر أو "عكس" المواد على أي خادم آخر.</li>
+            <li>نقل المواد إلى شخص آخر أو &quot;عكس&quot; المواد على أي خادم آخر.</li>
           </ul>
         </section>
 
         <section>
           <h2 className="text-xl font-bold mb-3 text-slate-800 dark:text-slate-100">3. إخلاء المسؤولية</h2>
-          <p>يتم توفير المواد الموجودة على موقع مكتشف الموردين على أساس "كما هي". نحن لا نقدم أي ضمانات، صريحة أو ضمنية، ونخلي مسؤوليتنا وننفي بموجب هذا جميع الضمانات الأخرى بما في ذلك، على سبيل المثال لا الحصر، الضمانات الضمنية أو شروط القابلية للتسويق أو الملاءمة لغرض معين أو عدم انتهاك الملكية الفكرية أو أي انتهاك آخر للحقوق.</p>
+          <p>يتم توفير المواد الموجودة على موقع مكتشف الموردين على أساس &quot;كما هي&quot;. نحن لا نقدم أي ضمانات، صريحة أو ضمنية، ونخلي مسؤوليتنا وننفي بموجب هذا جميع الضمانات الأخرى بما في ذلك، على سبيل المثال لا الحصر، الضمانات الضمنية أو شروط القابلية للتسويق أو الملاءمة لغرض معين أو عدم انتهاك الملكية الفكرية أو أي انتهاك آخر للحقوق.</p>
           <p className="mt-2">علاوة على ذلك، نحن لا نضمن أو نقدم أي إقرارات تتعلق بالدقة أو النتائج المحتملة أو موثوقية استخدام المواد الموجودة على موقعها الإلكتروني أو فيما يتعلق بهذه المواد أو على أي مواقع مرتبطة بهذا الموقع. نحن لسنا مسؤولين عن أي معاملات تجارية أو اتفاقيات تتم بينك وبين الموردين الذين تم العثور عليهم من خلال هذه الأداة.</p>
         </section>
 

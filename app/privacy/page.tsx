@@ -28,8 +28,8 @@ export default function PrivacyPage() {
           <h2 className="text-xl font-bold mb-3 text-slate-800 dark:text-slate-100">2. Google AdSense & Cookies</h2>
           <p className="mb-2">We use third-party advertising companies, including Google, to serve ads when you visit our website.</p>
           <ul className="list-disc pl-6 space-y-2">
-            <li>Third party vendors, including Google, use cookies to serve ads based on a user's prior visits to your website or other websites.</li>
-            <li>Google's use of advertising cookies enables it and its partners to serve ads to your users based on their visit to your sites and/or other sites on the Internet.</li>
+            <li>Third party vendors, including Google, use cookies to serve ads based on a user&apos;s prior visits to your website or other websites.</li>
+            <li>Google&apos;s use of advertising cookies enables it and its partners to serve ads to your users based on their visit to your sites and/or other sites on the Internet.</li>
             <li>Users may opt out of personalized advertising by visiting <a href="https://www.google.com/settings/ads" className="text-blue-600 dark:text-blue-400 hover:underline" target="_blank" rel="noreferrer">Ads Settings</a>.</li>
           </ul>
         </section>

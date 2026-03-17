@@ -31,7 +31,7 @@ export default function AboutPage() {
           <h2 className="text-xl font-bold mb-3 text-slate-800 dark:text-slate-100">Key Features</h2>
           <ul className="list-disc pl-6 mt-2 space-y-2">
             <li><strong>AI-Powered Discovery:</strong> Find suppliers based on specific product or service requirements.</li>
-            <li><strong>Supplier Management:</strong> Track the status of potential vendors from 'New' to 'Final Approval'.</li>
+            <li><strong>Supplier Management:</strong> Track the status of potential vendors from &apos;New&apos; to &apos;Final Approval&apos;.</li>
             <li><strong>Direct Communication:</strong> Instantly draft emails to suppliers directly from the dashboard.</li>
             <li><strong>Professional Sharing:</strong> Share promising supplier profiles with your network on LinkedIn.</li>
           </ul>
@@ -45,7 +45,7 @@ export default function AboutPage() {
       <div className="space-y-6 leading-relaxed">
         <section>
           <h2 className="text-xl font-bold mb-3 text-slate-800 dark:text-slate-100">مهمتنا</h2>
-          <p>نظام "مكتشف الموردين" هو أداة متقدمة مصممة لتمكين مسؤولي المشتريات ومديري سلاسل التوريد والشركات من اكتشاف الموردين المحتملين وإدارتهم والتواصل معهم بكفاءة على مستوى العالم.</p>
+          <p>نظام &quot;مكتشف الموردين&quot; هو أداة متقدمة مصممة لتمكين مسؤولي المشتريات ومديري سلاسل التوريد والشركات من اكتشاف الموردين المحتملين وإدارتهم والتواصل معهم بكفاءة على مستوى العالم.</p>
         </section>
 
         <section>
@@ -57,7 +57,7 @@ export default function AboutPage() {
           <h2 className="text-xl font-bold mb-3 text-slate-800 dark:text-slate-100">الميزات الرئيسية</h2>
           <ul className="list-disc pr-6 mt-2 space-y-2">
             <li><strong>اكتشاف مدعوم بالذكاء الاصطناعي:</strong> ابحث عن موردين بناءً على متطلبات منتج أو خدمة محددة.</li>
-            <li><strong>إدارة الموردين:</strong> تتبع حالة البائعين المحتملين من "جديد" إلى "موافقة نهائية".</li>
+            <li><strong>إدارة الموردين:</strong> تتبع حالة البائعين المحتملين من &quot;جديد&quot; إلى &quot;موافقة نهائية&quot;.</li>
             <li><strong>اتصال مباشر:</strong> قم بصياغة رسائل بريد إلكتروني للموردين فورًا مباشرة من لوحة التحكم.</li>
             <li><strong>مشاركة احترافية:</strong> شارك ملفات تعريف الموردين الواعدين مع شبكتك على LinkedIn.</li>
           </ul>
